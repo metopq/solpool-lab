@@ -39,7 +39,7 @@ export async function fetchSolanaWalletBalances(address, rpcUrl = DEFAULT_RPC) {
       'getTokenAccountsByOwner',
       [address, { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' }, { encoding: 'jsonParsed' }],
       rpcUrl
-    )
+    ).catch(() => ({ value: [] }))
   ]);
 
   const solBalance = (solRes?.value || 0) / 1e9;
