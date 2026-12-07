@@ -1,4 +1,4 @@
-const DEFAULT_RPC = import.meta.env?.VITE_SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
+const DEFAULT_RPC = import.meta.env?.VITE_SOLANA_RPC_URL || 'https://solana-rpc.publicnode.com';
 export const WSOL_MINT = 'So11111111111111111111111111111111111111112';
 
 export function detectBrowserWallet() {

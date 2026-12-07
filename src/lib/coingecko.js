@@ -52,7 +52,7 @@ function resolveEndpoint() {
   };
 }
 
-async function fetchJson(path, ttlMs = 45000) {
+async function fetchJson(path, ttlMs = 60000, attempt = 0) {
   const now = Date.now();
   const cached = cache.get(path);
   if (cached && now - cached.ts < ttlMs) {
@@ -61,6 +61,10 @@ async function fetchJson(path, ttlMs = 45000) {
 
   const { baseUrl, headers, sourceLabel } = resolveEndpoint();
   const res = await fetch(`${baseUrl}${path}`, { headers });
+  if (res.status === 429 && attempt < 2) {
+    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    return fetchJson(path, ttlMs, attempt + 1);
+  }
   if (!res.ok) {
     if (res.status === 429) {
       throw new Error('CoinGecko rate limit reached. Wait a few seconds or configure a Proxy / Demo Key in Settings.');

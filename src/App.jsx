@@ -69,7 +69,7 @@ function shortAddr(addr) {
 }
 
 export default function App() {
-  const [mintInput, setMintInput] = useState(TOKEN_PRESETS[0].mint);
+  const [mintInput, setMintInput] = useState(TOKEN_PRESETS[1].mint);
   const [pools, setPools] = useState([]);
   const [trendingPools, setTrendingPools] = useState([]);
   const [selectedPool, setSelectedPool] = useState(null);
@@ -135,8 +135,9 @@ export default function App() {
   }
 
   useEffect(() => {
-    loadToken(TOKEN_PRESETS[0].mint);
-    loadTrending();
+    loadToken(TOKEN_PRESETS[1].mint);
+    const t = setTimeout(() => loadTrending(), 900);
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
