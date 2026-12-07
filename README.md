@@ -3,7 +3,7 @@
 **SolPool Lab** helps Solana liquidity providers compare Raydium, Orca, Meteora, and PumpSwap pools side-by-side, simulate Concentrated Liquidity (CLMM) vs. full-range AMM Impermanent Loss against fee yield, and replay positions over real historical CoinGecko OHLCV price & volume history.
 
 - **Live App:** https://metopq.github.io/solpool-lab/
-- **Demo Video (≤ 3 min):** *Link added after recording*
+- **Demo Video (≤ 3 min):** https://youtu.be/H2TBK0JeyEg
 
 ---
 
